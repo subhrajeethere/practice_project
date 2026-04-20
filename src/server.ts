@@ -27,6 +27,16 @@ async function mainEntryFunction() {
     res.status(200).json(ok({message: "Server is running healthy."}))
   })
 
+  app.get("/navbar", (req, res) => {
+  res.send(`
+    <nav style="padding:10px; background:#222; color:white;">
+      <a href="/" style="color:white; margin-right:15px;">Home</a>
+      <a href="/products" style="color:white; margin-right:15px;">Products</a>
+      <a href="/contact" style="color:white;">Contact</a>
+    </nav>
+  `);
+});
+
   app.use(notFound)
   app.use(errorHandler)
 
